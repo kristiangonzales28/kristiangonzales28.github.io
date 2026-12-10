@@ -65,7 +65,7 @@ body {
 .hero {
     background: var(--navy);
     color: white;
-    padding: 120px 0;
+    padding: 100px 0;
     position: relative;
     overflow: hidden;
 }
@@ -96,6 +96,59 @@ body {
     color: #cbd5e1;
     max-width: 540px;
     line-height: 1.9;
+}
+
+/* PROFILE PHOTO */
+.profile-container {
+    display: inline-block;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-frame {
+    width: 310px;
+    height: 360px;
+    padding: 8px;
+    border: 2px solid var(--gold);
+    border-radius: 160px 160px 25px 25px;
+    overflow: hidden;
+    margin: auto;
+    transition: all .4s ease;
+    background: rgba(255,255,255,.05);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 155px 155px 20px 20px;
+    transition: transform .5s ease;
+}
+
+.profile-frame:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(217,184,117,.25);
+}
+
+.profile-frame:hover .profile-photo {
+    transform: scale(1.06);
+}
+
+.profile-caption {
+    margin-top: 20px;
+}
+
+.profile-caption h5 {
+    color: white;
+    font-weight: 700;
+}
+
+.profile-caption p {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 0;
 }
 
 /* BUTTONS */
@@ -150,12 +203,7 @@ body {
     border-radius: 12px;
     height: 100%;
     border: 1px solid #eee;
-
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease,
-        border-color .35s ease;
-
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
     cursor: pointer;
 }
 
@@ -165,16 +213,12 @@ body {
     border-color: var(--gold);
 }
 
-/* SERVICE ICON HOVER */
 .service-icon {
     font-size: 32px;
     color: #b18a43;
     margin-bottom: 20px;
     display: inline-block;
-
-    transition:
-        transform .35s ease,
-        color .35s ease;
+    transition: transform .35s ease, color .35s ease;
 }
 
 .service-card:hover .service-icon {
@@ -189,10 +233,7 @@ body {
     overflow: hidden;
     height: 100%;
     box-shadow: 0 5px 20px rgba(0,0,0,.04);
-
-    transition:
-        transform .35s ease,
-        box-shadow .35s ease;
+    transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .project-card:hover {
@@ -204,7 +245,6 @@ body {
     width: 100%;
     height: 200px;
     object-fit: cover;
-
     transition: transform .5s ease;
 }
 
@@ -222,7 +262,6 @@ body {
     color: white;
     padding: 45px;
     border-radius: 15px;
-
     transition: transform .35s ease, box-shadow .35s ease;
 }
 
@@ -268,7 +307,7 @@ footer a {
     text-decoration: none;
 }
 
-/* ACCESSIBILITY: REDUCED MOTION */
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -282,7 +321,18 @@ footer a {
 /* MOBILE RESPONSIVENESS */
 @media(max-width:768px) {
     .hero {
-        padding: 85px 0;
+        padding: 75px 0;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-frame {
+        width: 250px;
+        height: 290px;
     }
 
     .section-padding {
@@ -305,7 +355,6 @@ footer a {
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
 <div class="container">
-
     <a class="navbar-brand" href="#home">
         KRISTIAN<span class="gold">.</span>
     </a>
@@ -327,12 +376,13 @@ footer a {
 </div>
 </nav>
 
-<!-- HERO -->
+<!-- HERO WITH PROFILE PHOTO -->
 <section class="hero" id="home">
 <div class="container position-relative" style="z-index:1;">
-    <div class="row align-items-center">
-        <div class="col-lg-8">
+    <div class="row align-items-center g-5">
 
+        <!-- LEFT SIDE: INTRODUCTION -->
+        <div class="col-lg-7">
             <span class="badge rounded-pill text-bg-light mb-4">
                 AVAILABLE FOR PART-TIME WORK
             </span>
@@ -358,8 +408,27 @@ footer a {
                     Contact Me
                 </a>
             </div>
-
         </div>
+
+        <!-- RIGHT SIDE: YOUR PHOTO -->
+        <div class="col-lg-5 text-center">
+            <div class="profile-container">
+
+                <div class="profile-frame">
+                    <img
+                        src="images/kristian.jpg"
+                        alt="Kristian Louie D. Gonzales"
+                        class="profile-photo">
+                </div>
+
+                <div class="profile-caption">
+                    <h5>Kristian Louie D. Gonzales</h5>
+                    <p>VIRTUAL ASSISTANT</p>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 </div>
 </section>
@@ -371,25 +440,17 @@ footer a {
 
         <div class="col-lg-5">
             <div class="about-box">
-
                 <i class="bi bi-person-workspace display-1 gold"></i>
-
-                <h3 class="mt-4">
-                    Professional Support, Personal Commitment.
-                </h3>
-
+                <h3 class="mt-4">Professional Support, Personal Commitment.</h3>
                 <p class="text-white-50 mt-3">
                     Dedicated to delivering organized,
                     accurate, and reliable work.
                 </p>
-
             </div>
         </div>
 
         <div class="col-lg-7">
-
             <span class="subtitle">GET TO KNOW ME</span>
-
             <h2 class="section-title mt-2">About Me</h2>
 
             <p class="mt-4">
@@ -409,7 +470,6 @@ footer a {
                 I am eager to grow as a Virtual Assistant
                 and help clients manage their daily tasks.
             </p>
-
         </div>
     </div>
 </div>
@@ -418,7 +478,6 @@ footer a {
 <!-- SERVICES -->
 <section class="section-padding bg-white" id="services">
 <div class="container">
-
     <div class="text-center mb-5">
         <span class="subtitle">WHAT I OFFER</span>
         <h2 class="section-title mt-2">My Services</h2>
@@ -429,91 +488,49 @@ footer a {
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-file-earmark-spreadsheet service-icon"></i>
-
                 <h5>Data Entry</h5>
-
-                <p>
-                    Accurate data encoding, spreadsheet updates,
-                    and record organization.
-                </p>
-
+                <p>Accurate data encoding, spreadsheet updates, and record organization.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-envelope service-icon"></i>
-
                 <h5>Email Management</h5>
-
-                <p>
-                    Organizing inboxes, managing messages,
-                    and preparing email responses.
-                </p>
-
+                <p>Organizing inboxes, managing messages, and preparing email responses.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-palette service-icon"></i>
-
                 <h5>Canva Design</h5>
-
-                <p>
-                    Creating simple graphics, presentations,
-                    and social media designs.
-                </p>
-
+                <p>Creating simple graphics, presentations, and social media designs.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-camera-video service-icon"></i>
-
                 <h5>Video Editing</h5>
-
-                <p>
-                    Basic video editing for short-form
-                    social media content.
-                </p>
-
+                <p>Basic video editing for short-form social media content.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-folder2-open service-icon"></i>
-
                 <h5>Document Preparation</h5>
-
-                <p>
-                    Formatting, organizing, and preparing
-                    professional documents.
-                </p>
-
+                <p>Formatting, organizing, and preparing professional documents.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="service-card">
-
                 <i class="bi bi-table service-icon"></i>
-
                 <h5>Administrative Support</h5>
-
-                <p>
-                    Helping with daily administrative
-                    tasks and organization.
-                </p>
-
+                <p>Helping with daily administrative tasks and organization.</p>
             </div>
         </div>
 
@@ -524,7 +541,6 @@ footer a {
 <!-- PORTFOLIO -->
 <section class="section-padding" id="portfolio">
 <div class="container">
-
     <div class="text-center mb-5">
         <span class="subtitle">MY WORK</span>
         <h2 class="section-title mt-2">Portfolio Projects</h2>
@@ -535,52 +551,37 @@ footer a {
 
         <div class="col-md-6 col-lg-4">
             <div class="project-card">
-
                 <img src="https://placehold.co/600x400/e8edf4/10243b?text=Data+Entry"
                 alt="Data entry practice project">
-
                 <div class="content">
                     <span class="subtitle">PRACTICE SAMPLE</span>
                     <h5 class="mt-2">Data Entry & Spreadsheet</h5>
-                    <p>
-                        Sample organized records using spreadsheet tools.
-                    </p>
+                    <p>Sample organized records using spreadsheet tools.</p>
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="project-card">
-
                 <img src="https://placehold.co/600x400/f3e9d6/10243b?text=Canva+Design"
                 alt="Canva design practice project">
-
                 <div class="content">
                     <span class="subtitle">PRACTICE SAMPLE</span>
                     <h5 class="mt-2">Canva Graphic Design</h5>
-                    <p>
-                        Sample social media graphics and visual layouts.
-                    </p>
+                    <p>Sample social media graphics and visual layouts.</p>
                 </div>
-
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="project-card">
-
                 <img src="https://placehold.co/600x400/e5edf0/10243b?text=Documents"
                 alt="Document preparation practice project">
-
                 <div class="content">
                     <span class="subtitle">PRACTICE SAMPLE</span>
                     <h5 class="mt-2">Document Preparation</h5>
-                    <p>
-                        Sample professional document formatting and organization.
-                    </p>
+                    <p>Sample professional document formatting and organization.</p>
                 </div>
-
             </div>
         </div>
 
@@ -591,16 +592,11 @@ footer a {
 <!-- CONTACT -->
 <section class="section-padding contact-section" id="contact">
 <div class="container">
-
     <div class="row g-5 align-items-center">
 
         <div class="col-lg-5">
-
             <span class="subtitle">GET IN TOUCH</span>
-
-            <h2 class="section-title text-white mt-2">
-                Let's Work Together.
-            </h2>
+            <h2 class="section-title text-white mt-2">Let's Work Together.</h2>
 
             <p class="text-white-50 mt-3">
                 Looking for reliable administrative
@@ -611,11 +607,9 @@ footer a {
                 <i class="bi bi-envelope gold me-2"></i>
                 gonzaleskristianlouie05@gmail.com
             </p>
-
         </div>
 
         <div class="col-lg-7">
-
             <form action="https://formsubmit.co/gonzaleskristianlouie05@gmail.com"
             method="POST">
 
@@ -637,7 +631,6 @@ footer a {
                 <button class="btn btn-gold w-100" type="submit">
                     Send Message
                 </button>
-
             </form>
         </div>
 
@@ -648,15 +641,8 @@ footer a {
 <!-- FOOTER -->
 <footer>
 <div class="container text-center">
-
-    <p class="mb-1">
-        © 2026 Kristian Louie D. Gonzales
-    </p>
-
-    <small>
-        Designed with Bootstrap 5 | All Rights Reserved.
-    </small>
-
+    <p class="mb-1">© 2026 Kristian Louie D. Gonzales</p>
+    <small>Designed with Bootstrap 5 | All Rights Reserved.</small>
 </div>
 </footer>
 
