@@ -2,145 +2,666 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kristian | Virtual Assistant Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        body {
-            background: #f4f7fb;
-            color: #333;
-        }
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-        header {
-            background: #142d4e;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+<style>
+:root {
+    --navy: #10243b;
+    --gold: #d9b875;
+    --cream: #f5f3ee;
+    --text: #344054;
+}
 
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            background: #e2edf8;
-        }
+* {
+    scroll-behavior: smooth;
+}
 
-        .hero h1 {
-            font-size: 40px;
-            color: #142d4e;
-            margin-bottom: 15px;
-        }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+/* NAVBAR */
+.navbar {
+    background: var(--navy);
+    padding: 18px 0;
+}
 
-        .btn {
-            background: #142d4e;
-            color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
+.navbar-brand {
+    color: white;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
 
-        section {
-            padding: 60px 10%;
-            text-align: center;
-        }
+.navbar-brand:hover {
+    color: var(--gold);
+}
 
-        h2 {
-            color: #142d4e;
-            margin-bottom: 20px;
-        }
+.nav-link {
+    color: #dce3ec !important;
+    margin-left: 15px;
+    transition: .3s ease;
+}
 
-        .skills {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.nav-link:hover {
+    color: var(--gold) !important;
+    transform: translateY(-2px);
+}
 
-        .skill {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px #ddd;
-        }
+/* HERO */
+.hero {
+    background: var(--navy);
+    color: white;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
 
-        footer {
-            background: #142d4e;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(217,184,117,.25);
+    border-radius: 50%;
+    right: -100px;
+    top: 40px;
+    pointer-events: none;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.15;
+}
+
+.hero p {
+    color: #cbd5e1;
+    max-width: 540px;
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    border: none;
+    transition: all .3s ease;
+}
+
+.btn-gold:hover {
+    background: white;
+    color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(217,184,117,.25);
+}
+
+.btn-outline-light {
+    padding: 13px 28px;
+    transition: all .3s ease;
+}
+
+.btn-outline-light:hover {
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 42px;
+}
+
+.subtitle {
+    color: #9b7b3f;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* SERVICE CARDS */
+.service-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 12px;
+    height: 100%;
+    border: 1px solid #eee;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(16,36,59,.12);
+    border-color: var(--gold);
+}
+
+/* SERVICE ICON HOVER */
+.service-icon {
+    font-size: 32px;
+    color: #b18a43;
+    margin-bottom: 20px;
+    display: inline-block;
+
+    transition:
+        transform .35s ease,
+        color .35s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: translateY(-6px) scale(1.12);
+    color: var(--navy);
+}
+
+/* PROJECT CARDS */
+.project-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(16,36,59,.13);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+
+    transition: transform .5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-card .content {
+    padding: 25px;
+}
+
+/* ABOUT */
+.about-box {
+    background: var(--navy);
+    color: white;
+    padding: 45px;
+    border-radius: 15px;
+
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.about-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(16,36,59,.18);
+}
+
+.about-box i {
+    transition: transform .4s ease;
+}
+
+.about-box:hover i {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* CONTACT */
+.contact-section {
+    background: var(--navy);
+    color: white;
+}
+
+.form-control {
+    padding: 14px;
+    border-radius: 6px;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(217,184,117,.2);
+}
+
+/* FOOTER */
+footer {
+    background: #0a192a;
+    color: #b9c4d0;
+    padding: 25px 0;
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width:768px) {
+    .hero {
+        padding: 85px 0;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .about-box {
+        padding: 25px;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h2 style="color:white;">My Portfolio</h2>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
 
-<div class="hero" id="home">
-    <h1>Hello, I'm Kristian!</h1>
-    <p>Beginner Virtual Assistant | Data Entry | Administrative Support</p>
-    <a href="#contact" class="btn">Hire Me</a>
-</div>
+    <a class="navbar-brand" href="#home">
+        KRISTIAN<span class="gold">.</span>
+    </a>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a college graduate with experience in academic
-        records and administrative tasks. I am detail-oriented,
-        organized, and eager to learn new skills.
-    </p>
-</section>
+    <button class="navbar-toggler" type="button"
+    data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
 
-<section id="skills">
-    <h2>My Skills</h2>
-    <div class="skills">
-        <div class="skill">Data Entry</div>
-        <div class="skill">Microsoft Excel</div>
-        <div class="skill">Google Sheets</div>
-        <div class="skill">Email Management</div>
-        <div class="skill">Canva Design</div>
-        <div class="skill">Video Editing</div>
-        <div class="skill">Document Preparation</div>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
     </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container position-relative" style="z-index:1;">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+
+            <span class="badge rounded-pill text-bg-light mb-4">
+                AVAILABLE FOR PART-TIME WORK
+            </span>
+
+            <h1>
+                Your Reliable<br>
+                <span class="gold">Virtual Assistant.</span>
+            </h1>
+
+            <p class="mt-4">
+                Organized. Creative. Dedicated.
+                Helping businesses stay productive through
+                administrative support, data entry, and creative
+                digital solutions.
+            </p>
+
+            <div class="mt-4">
+                <a href="#portfolio" class="btn btn-gold me-2">
+                    Explore My Work
+                </a>
+
+                <a href="#contact" class="btn btn-outline-light">
+                    Contact Me
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
 </section>
 
-<section id="contact">
-    <h2>Contact Me</h2>
-    <p>Email: your-email@example.com</p>
-    <p>Available for part-time Virtual Assistant work.</p>
+<!-- ABOUT -->
+<section class="section-padding" id="about">
+<div class="container">
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-5">
+            <div class="about-box">
+
+                <i class="bi bi-person-workspace display-1 gold"></i>
+
+                <h3 class="mt-4">
+                    Professional Support, Personal Commitment.
+                </h3>
+
+                <p class="text-white-50 mt-3">
+                    Dedicated to delivering organized,
+                    accurate, and reliable work.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+
+            <span class="subtitle">GET TO KNOW ME</span>
+
+            <h2 class="section-title mt-2">About Me</h2>
+
+            <p class="mt-4">
+                Hello! I'm Kristian Louie D. Gonzales,
+                a college graduate with experience as an
+                Academic Records Assistant.
+            </p>
+
+            <p>
+                I have experience handling documents,
+                maintaining records, data entry, and
+                administrative tasks. I also have skills
+                in Canva, video editing, and spreadsheets.
+            </p>
+
+            <p>
+                I am eager to grow as a Virtual Assistant
+                and help clients manage their daily tasks.
+            </p>
+
+        </div>
+    </div>
+</div>
 </section>
 
+<!-- SERVICES -->
+<section class="section-padding bg-white" id="services">
+<div class="container">
+
+    <div class="text-center mb-5">
+        <span class="subtitle">WHAT I OFFER</span>
+        <h2 class="section-title mt-2">My Services</h2>
+        <p>Digital support to help your business run smoothly.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-file-earmark-spreadsheet service-icon"></i>
+
+                <h5>Data Entry</h5>
+
+                <p>
+                    Accurate data encoding, spreadsheet updates,
+                    and record organization.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-envelope service-icon"></i>
+
+                <h5>Email Management</h5>
+
+                <p>
+                    Organizing inboxes, managing messages,
+                    and preparing email responses.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-palette service-icon"></i>
+
+                <h5>Canva Design</h5>
+
+                <p>
+                    Creating simple graphics, presentations,
+                    and social media designs.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-camera-video service-icon"></i>
+
+                <h5>Video Editing</h5>
+
+                <p>
+                    Basic video editing for short-form
+                    social media content.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-folder2-open service-icon"></i>
+
+                <h5>Document Preparation</h5>
+
+                <p>
+                    Formatting, organizing, and preparing
+                    professional documents.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card">
+
+                <i class="bi bi-table service-icon"></i>
+
+                <h5>Administrative Support</h5>
+
+                <p>
+                    Helping with daily administrative
+                    tasks and organization.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section-padding" id="portfolio">
+<div class="container">
+
+    <div class="text-center mb-5">
+        <span class="subtitle">MY WORK</span>
+        <h2 class="section-title mt-2">Portfolio Projects</h2>
+        <p>Selected practice projects demonstrating my skills.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="project-card">
+
+                <img src="https://placehold.co/600x400/e8edf4/10243b?text=Data+Entry"
+                alt="Data entry practice project">
+
+                <div class="content">
+                    <span class="subtitle">PRACTICE SAMPLE</span>
+                    <h5 class="mt-2">Data Entry & Spreadsheet</h5>
+                    <p>
+                        Sample organized records using spreadsheet tools.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="project-card">
+
+                <img src="https://placehold.co/600x400/f3e9d6/10243b?text=Canva+Design"
+                alt="Canva design practice project">
+
+                <div class="content">
+                    <span class="subtitle">PRACTICE SAMPLE</span>
+                    <h5 class="mt-2">Canva Graphic Design</h5>
+                    <p>
+                        Sample social media graphics and visual layouts.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="project-card">
+
+                <img src="https://placehold.co/600x400/e5edf0/10243b?text=Documents"
+                alt="Document preparation practice project">
+
+                <div class="content">
+                    <span class="subtitle">PRACTICE SAMPLE</span>
+                    <h5 class="mt-2">Document Preparation</h5>
+                    <p>
+                        Sample professional document formatting and organization.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-padding contact-section" id="contact">
+<div class="container">
+
+    <div class="row g-5 align-items-center">
+
+        <div class="col-lg-5">
+
+            <span class="subtitle">GET IN TOUCH</span>
+
+            <h2 class="section-title text-white mt-2">
+                Let's Work Together.
+            </h2>
+
+            <p class="text-white-50 mt-3">
+                Looking for reliable administrative
+                and creative support? I'd love to connect.
+            </p>
+
+            <p class="mt-4">
+                <i class="bi bi-envelope gold me-2"></i>
+                gonzaleskristianlouie05@gmail.com
+            </p>
+
+        </div>
+
+        <div class="col-lg-7">
+
+            <form action="https://formsubmit.co/gonzaleskristianlouie05@gmail.com"
+            method="POST">
+
+                <input type="hidden" name="_subject"
+                value="New Portfolio Inquiry">
+
+                <input type="hidden" name="_captcha" value="false">
+
+                <input class="form-control mb-3" type="text"
+                name="name" placeholder="Your Name" required>
+
+                <input class="form-control mb-3" type="email"
+                name="email" placeholder="Your Email" required>
+
+                <textarea class="form-control mb-3"
+                name="message" rows="5"
+                placeholder="Your Message" required></textarea>
+
+                <button class="btn btn-gold w-100" type="submit">
+                    Send Message
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-    <p>© 2026 My Personal Portfolio. All Rights Reserved.</p>
+<div class="container text-center">
+
+    <p class="mb-1">
+        © 2026 Kristian Louie D. Gonzales
+    </p>
+
+    <small>
+        Designed with Bootstrap 5 | All Rights Reserved.
+    </small>
+
+</div>
 </footer>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
